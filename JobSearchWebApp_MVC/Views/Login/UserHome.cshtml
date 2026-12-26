@@ -1,0 +1,109 @@
+﻿
+@{
+    ViewBag.Title = "User Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="user-home">
+    <div class="home-container">
+
+        <h2>Welcome to Job Portal</h2>
+        <p>Find your dream job and track your applications.</p>
+
+        <div class="home-cards">
+
+            <div class="home-card">
+                <h3>View Jobs</h3>
+                <p>Explore available jobs and apply for the jobs that match your skills.</p>
+
+                @Html.ActionLink(
+                    "View Jobs",
+                    "jobview_pageload",
+                    "Search",
+                    null,
+                    new { @class = "home-btn" }
+                )
+            </div>
+
+            <div class="home-card">
+                <h3>My Applied Jobs</h3>
+                <p>View the jobs you have applied for and check your application status.</p>
+
+                @Html.ActionLink(
+                    "My Applied Jobs",
+                    "MyAppliedJobs",
+                    "Search",
+                    null,
+                    new { @class = "home-btn" }
+                )
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .user-home {
+        padding: 50px 20px;
+        background: #f4f7fb;
+        min-height: 0vh;
+    }
+
+    .home-container {
+        max-width: 1000px;
+        margin: 20px auto;
+        text-align: center;
+        padding: 30px;
+    }
+
+        .home-container h2 {
+            color: #243b64;
+            margin-bottom: 10px;
+        }
+
+        .home-container > p {
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+    .home-cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .home-card {
+        background: white;
+        padding: 35px 25px;
+        width: 400px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+        .home-card h3 {
+            color: #243b64;
+            margin-bottom: 15px;
+        }
+
+        .home-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+    .home-btn {
+        display: inline-block;
+        background: #243b64;
+        color: white;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+        .home-btn:hover {
+            background: #172844;
+            color: white;
+        }
+</style>

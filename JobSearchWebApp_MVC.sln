@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.36227.6
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JobSearchWebApp_MVC", "JobSearchWebApp_MVC\JobSearchWebApp_MVC.csproj", "{B80FA5ED-3AB9-467E-940E-DCFE2CEA0634}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B80FA5ED-3AB9-467E-940E-DCFE2CEA0634}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B80FA5ED-3AB9-467E-940E-DCFE2CEA0634}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B80FA5ED-3AB9-467E-940E-DCFE2CEA0634}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B80FA5ED-3AB9-467E-940E-DCFE2CEA0634}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {054DE711-BE32-47C2-A402-B799EBB6F44F}
+	EndGlobalSection
+EndGlobal

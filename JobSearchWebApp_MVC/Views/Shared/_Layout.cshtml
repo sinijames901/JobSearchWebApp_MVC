@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewBag.Title - JOBVERO</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-inverse navbar-fixed-top job-navbar">
+        <div class="container">
+
+            <div class="navbar-header">
+                <button type="button"
+                        class="navbar-toggle collapsed"
+                        data-toggle="collapse"
+                        data-target="#mainNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <a class="navbar-brand job-brand"
+                   href="@Url.Action("Index", "Home")">
+                    JOBVERO
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <!-- LEFT NAVIGATION -->
+                <ul class="nav navbar-nav job-nav-links">
+                    <li>
+                        <a href="@Url.Action("Index", "Home")">Home</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("About", "Home")">About</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Contact", "Home")">Contact</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ViewJobs", "Job")">Find Jobs</a>
+                    </li>
+                </ul>
+
+                <!-- RIGHT NAVIGATION -->
+                <ul class="nav navbar-nav navbar-right job-nav-right">
+
+                    @if (Session["uid"] == null)
+                    {
+                        <li class="dropdown">
+                            <a href="#"
+                               class="dropdown-toggle"
+                               data-toggle="dropdown">
+                                Signup <span class="caret"></span>
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="@Url.Action("InsertUser_Pageload", "User")">
+                                        Job Seeker
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="@Url.Action("InsertCompany_Pageload", "Company")">
+                                        Company
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Login_Pageload", "Login")">
+                                Login
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li>
+                            <a href="@Url.Action("Logout", "Login")">
+                                Logout
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE CONTENT -->
+
+    <main>
+        @RenderBody()
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="job-footer">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <h3>JOBVERO</h3>
+
+                    <p>
+                        Find the right job and build your career.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h4>Quick Links</h4>
+
+                    <p>
+                        <a href="@Url.Action("Index", "Home")">Home</a>
+                    </p>
+
+                    <p>
+                        <a href="@Url.Action("ViewJobs", "Job")">Find Jobs</a>
+                    </p>
+
+                    <p>
+                        <a href="@Url.Action("Contact", "Home")">Contact</a>
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h4>Contact</h4>
+
+                    <p>Email: JOBVERO@gmail.com</p>
+                    <p>Phone: +91 9876543210</p>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <p class="text-center">
+                © @DateTime.Now.Year JOBVERO. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+

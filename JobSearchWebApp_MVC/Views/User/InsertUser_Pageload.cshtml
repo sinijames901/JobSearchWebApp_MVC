@@ -1,0 +1,425 @@
+﻿@model JobSearchWebApp_MVC.Models.UserInsert
+
+@{
+    ViewBag.Title = "Job Seeker Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="user-register-page">
+
+    <div class="user-register-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="user-register-left">
+
+            <div class="user-logo">
+                JOBVERO
+            </div>
+
+            <div class="user-left-content">
+
+                <h1>Build Your Career</h1>
+
+                <p>
+                    Create your profile, discover exciting job opportunities,
+                    and connect with companies looking for talented people.
+                </p>
+
+
+                <div class="user-feature">
+
+                    <span class="glyphicon glyphicon-search"></span>
+
+                    <div>
+                        <h4>Discover Jobs</h4>
+                        <p>Find jobs based on your skills and interests.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="user-feature">
+
+                    <span class="glyphicon glyphicon-file"></span>
+
+                    <div>
+                        <h4>Create Your Profile</h4>
+                        <p>Showcase your qualification and experience.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="user-feature">
+
+                    <span class="glyphicon glyphicon-briefcase"></span>
+
+                    <div>
+                        <h4>Get Hired</h4>
+                        <p>Apply for jobs and take the next step.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="user-register-right">
+
+            <div class="user-form">
+
+                <h2>Create Your Profile</h2>
+
+                <p class="user-subtitle">
+                    Register as a job seeker
+                </p>
+
+
+                @using (Html.BeginForm(
+                    "InsertUser_Click",
+                    "User",
+                    FormMethod.Post,
+                    new { enctype = "multipart/form-data" }))
+                {
+
+                    <!-- PERSONAL DETAILS -->
+
+                    <div class="form-section-title">
+                        Personal Information
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <!-- NAME -->
+
+                        <div class="form-half">
+
+                            <label>Name</label>
+
+                            @Html.TextBoxFor(
+                                m => m.Name,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter your name"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.Name,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+
+                        <!-- AGE -->
+
+                        <div class="form-half">
+
+                            <label>Age</label>
+
+                            @Html.TextBoxFor(
+                                m => m.Age,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter your age"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.Age,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <!-- PHONE -->
+
+                        <div class="form-half">
+
+                            <label>Phone</label>
+
+                            @Html.TextBoxFor(
+                                m => m.Phone,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter phone number"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.Phone,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="form-half">
+
+                            <label>Email</label>
+
+                            @Html.TextBoxFor(
+                                m => m.Email,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter email address",
+                                    type = "email"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.Email,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label>Address</label>
+
+                        @Html.TextAreaFor(
+                            m => m.Address,
+                            new
+                            {
+                                @class = "form-control user-address",
+                                placeholder = "Enter your address",
+                                rows = "2"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.Address,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- EDUCATION -->
+
+                    <div class="form-section-title">
+                        Career Information
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <!-- QUALIFICATION -->
+
+                        <div class="form-half">
+
+                            <label>Qualification</label>
+
+                            @Html.TextBoxFor(
+                                m => m.UserQual,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Eg: BCA, MCA, B.Tech"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.UserQual,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+
+                        <!-- EXPERIENCE -->
+
+                        <div class="form-half">
+
+                            <label>Experience</label>
+
+                            @Html.TextBoxFor(
+                                m => m.Experience,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Eg: 2 years"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.Experience,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SKILLS -->
+
+                    <div class="form-group">
+
+                        <label>Skills</label>
+
+                        @Html.TextBoxFor(
+                            m => m.Skills,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Eg: C#, ASP.NET, SQL, HTML"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.Skills,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- PHOTO -->
+
+                    <div class="form-group">
+
+                        <label>Profile Photo</label>
+
+                        <div class="file-box">
+
+                            @Html.TextBox(
+                                "file",
+                                "",
+                                new
+                                {
+                                    type = "file",
+                                    accept = "image/*"
+                                })
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCOUNT -->
+
+                    <div class="form-section-title">
+                        Account Details
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>User Name</label>
+
+                        @Html.TextBoxFor(
+                            m => m.UserName,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Create username"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.UserName,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-half">
+
+                            <label>Password</label>
+
+                            @Html.PasswordFor(
+                                m => m.Password,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Create password"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.Password,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+
+                        <div class="form-half">
+
+                            <label>Confirm Password</label>
+
+                            @Html.PasswordFor(
+                                m => m.CPassword,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Confirm password"
+                                })
+
+                            @Html.ValidationMessageFor(
+                                m => m.CPassword,
+                                "",
+                                new { @class = "text-danger" })
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REGISTER -->
+
+                    <div class="user-register-button">
+
+                        <input type="submit"
+                               value="Create Account"
+                               class="user-register-btn" />
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="user-message">
+
+                        @Html.DisplayFor(m => m.UserMsg)
+
+                    </div>
+
+
+                    <div class="user-login-link">
+
+                        Already have an account?
+
+                        <a href="@Url.Action("Login_Pageload", "Login")">
+                            Login
+                        </a>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

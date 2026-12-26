@@ -1,0 +1,1232 @@
+﻿
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    background-color: lightyellow !important;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    margin-bottom: 0;
+    border-radius: 0;
+    min-height: 60px;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+    padding-top: 20px;
+}
+
+.navbar-nav > li > a {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+
+/* HERO */
+
+/*.home-hero {
+    min-height: 420px;
+    background: linear-gradient( 120deg, #172554, #2563eb );
+    display: flex;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding-top: 60px;
+}
+
+
+.hero-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+
+    .hero-content h1 {
+        font-size: 52px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+
+        .hero-content h1 span {
+            display: block;
+            color: #38bdf8;
+        }
+
+
+    .hero-content p {
+        font-size: 20px;
+        margin-bottom: 40px;
+    }*/
+
+
+/* SEARCH BOX */
+
+/*.job-search-box {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+
+.search-input {
+    position: relative;
+}
+
+
+    .search-input span {
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        color: #777;
+        z-index: 2;
+    }
+
+
+    .search-input input {
+        height: 50px;
+        padding-left: 45px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+    }
+
+
+.btn-search {
+    width: 100%;
+    height: 50px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+
+    .btn-search:hover {
+        background: #1d4ed8;
+        color: white;
+    }*/
+
+
+/* CATEGORIES */
+
+/*.categories-section {
+    padding: 70px 0;
+    background: #ffffff;
+}
+
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+.section-description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 40px;
+}
+
+
+.category-card {
+    background: #f8fafc;
+    padding: 30px 20px;
+    text-align: center;
+    min-height: 230px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+
+    .category-card span {
+        font-size: 35px;
+        color: #2563eb;
+    }
+
+
+    .category-card h3 {
+        font-size: 20px;
+        margin-top: 20px;
+    }
+
+
+    .category-card p {
+        color: #777;
+        min-height: 45px;
+    }
+
+
+    .category-card a {
+        color: #2563eb;
+        font-weight: bold;
+    }*/
+
+
+/* WHY SECTION */
+
+/*.why-section {
+    padding: 70px 0;
+    background: #f5f7fa;
+}
+
+
+.why-card {
+    background: white;
+    text-align: center;
+    padding: 35px 25px;
+    margin-top: 30px;
+    min-height: 220px;
+    border-radius: 8px;
+}
+
+
+    .why-card span {
+        font-size: 40px;
+        color: #2563eb;
+    }
+
+
+    .why-card h3 {
+        margin-top: 20px;
+    }
+
+
+    .why-card p {
+        color: #777;
+        line-height: 1.7;
+    }*/
+
+/* FOOTER */
+
+
+/*.job-footer {
+    background: #171717;
+    color: #ddd;
+    padding: 40px 0 20px;
+}
+
+
+    .job-footer h3 {
+        color: white;
+    }
+
+
+    .job-footer h4 {
+        color: white;
+    }
+
+
+    .job-footer a {
+        color: #ccc;
+    }
+
+
+        .job-footer a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+
+    .job-footer hr {
+        border-color: #333;
+    }*/
+
+  /*.job-footer {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e8edf4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+    .job-footer p {
+        font-size: 12px;
+        color: #7b8798;
+        margin: 0;
+    }*/
+
+
+
+
+/* =================================
+   COMPANY REGISTRATION
+================================= */
+
+.company-register-page {
+    min-height: 100vh;
+    background: #f4f7fb;
+    padding: 90px 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* MAIN CARD */
+
+.company-register-container {
+    width: 100%;
+    max-width: 1050px;
+    background: white;
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* LEFT SIDE */
+
+.company-register-left {
+    width: 40%;
+    background: linear-gradient( 135deg, #172554, #2563eb );
+    color: white;
+    padding: 45px;
+}
+
+
+.company-logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+.company-left-content {
+    margin-top: 80px;
+}
+
+
+    .company-left-content h1 {
+        font-size: 38px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+
+    .company-left-content > p {
+        color: #dbeafe;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 40px;
+    }
+
+
+/* FEATURES */
+
+.company-feature {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+
+    .company-feature > span {
+        width: 45px;
+        font-size: 23px;
+    }
+
+
+    .company-feature h4 {
+        margin: 0 0 5px;
+        font-size: 16px;
+    }
+
+
+    .company-feature p {
+        margin: 0;
+        color: #dbeafe;
+        font-size: 13px;
+    }
+
+
+/* RIGHT SIDE */
+
+.company-register-right {
+    width: 60%;
+    padding: 45px 55px;
+}
+
+
+.company-form {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+}
+
+
+    .company-form h2 {
+        color: #172554;
+        font-size: 30px;
+        font-weight: bold;
+        margin: 0 0 8px;
+    }
+
+
+.company-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+
+/* FORM */
+
+.company-form label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 7px;
+}
+
+
+.company-form .form-control {
+    height: 45px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: none;
+    padding: 10px 13px;
+}
+
+
+    .company-form .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
+    }
+
+
+.company-form .company-address {
+    height: auto;
+    resize: vertical;
+}
+
+
+/* ACCOUNT SECTION */
+
+.form-section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #172554;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin: 25px 0 20px;
+}
+
+
+/* REGISTER BUTTON */
+
+.register-button-area {
+    margin-top: 25px;
+}
+
+
+.company-register-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+    .company-register-btn:hover {
+        background: #1d4ed8;
+    }
+
+
+/* VALIDATION */
+
+.text-danger {
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+}
+
+
+/* MESSAGE */
+
+.company-message {
+    text-align: center;
+    color: #16a34a;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+
+/* LOGIN LINK */
+
+.already-account {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+
+    .already-account a {
+        color: #2563eb;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+/* =========================================
+   USER REGISTRATION
+========================================= */
+
+.user-register-page {
+    min-height: 100vh;
+    background: #f4f7fb;
+    padding: 90px 20px 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* MAIN CONTAINER */
+
+.user-register-container {
+    width: 100%;
+    max-width: 1100px;
+    background: white;
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   LEFT SIDE
+========================================= */
+
+.user-register-left {
+    width: 38%;
+    background: linear-gradient( 135deg, #172554, #2563eb );
+    color: white;
+    padding: 45px;
+}
+
+
+.user-logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+.user-left-content {
+    margin-top: 75px;
+}
+
+
+    .user-left-content h1 {
+        font-size: 38px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+
+    .user-left-content > p {
+        color: #dbeafe;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 40px;
+    }
+
+
+/* FEATURES */
+
+.user-feature {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+
+    .user-feature > span {
+        width: 45px;
+        font-size: 23px;
+    }
+
+
+    .user-feature h4 {
+        margin: 0 0 5px;
+        font-size: 16px;
+    }
+
+
+    .user-feature p {
+        margin: 0;
+        color: #dbeafe;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+
+/* =========================================
+   RIGHT SIDE
+========================================= */
+
+.user-register-right {
+    width: 62%;
+    padding: 40px 50px;
+}
+
+
+.user-form {
+    width: 100%;
+}
+
+
+    .user-form h2 {
+        color: #172554;
+        font-size: 30px;
+        font-weight: bold;
+        margin: 0 0 8px;
+    }
+
+
+.user-subtitle {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.form-section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #172554;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin: 20px 0 15px;
+}
+
+
+/* =========================================
+   TWO COLUMN FORM
+========================================= */
+
+.form-row {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+
+.form-half {
+    width: 50%;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.user-form label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+
+.user-form .form-group {
+    margin-bottom: 15px;
+}
+
+
+.user-form .form-control {
+    height: 43px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: none;
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+
+    .user-form .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
+    }
+
+
+/* ADDRESS */
+
+.user-address {
+    height: auto !important;
+    resize: vertical;
+}
+
+
+/* =========================================
+   FILE UPLOAD
+========================================= */
+
+.file-box {
+    border: 1px dashed #cbd5e1;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+
+ .file-box input {
+        width: 100%;
+        font-size: 13px;
+    }
+
+
+/* =========================================
+   VALIDATION
+========================================= */
+
+.text-danger {
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   REGISTER BUTTON
+========================================= */
+
+.user-register-button {
+    margin-top: 25px;
+}
+
+
+.user-register-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+    .user-register-btn:hover {
+        background: #1d4ed8;
+        color: white;
+    }
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.user-message {
+    text-align: center;
+    color: #16a34a;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   LOGIN LINK
+========================================= */
+
+.user-login-link {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+
+    .user-login-link a {
+        color: #2563eb;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+/* =========================
+   jobvero LOGIN PAGE
+   ========================= */
+
+.jobvero-login-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    margin-top: 72px;
+    background: #f4f7fb;
+}
+
+.jobvero-login-container {
+    width: 900px;
+    min-height: 540px;
+    display: flex;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+
+
+/* LEFT SIDE */
+
+.jobvero-login-left {
+    width: 45%;
+    padding: 45px;
+    color: white;
+    background: linear-gradient(135deg, #172554, #2563eb);
+}
+
+.jobvero-logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.jobvero-left-content {
+    margin-top: 90px;
+}
+
+    .jobvero-left-content h1 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .jobvero-left-content > p {
+        font-size: 16px;
+        line-height: 1.7;
+        opacity: 0.9;
+        margin-bottom: 35px;
+    }
+
+.login-feature {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+    .login-feature > span {
+        width: 30px;
+        height: 30px;
+        background: white;
+        color: #2563eb;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 30px;
+        font-weight: bold;
+        margin-right: 12px;
+    }
+
+    .login-feature strong {
+        font-size: 15px;
+    }
+
+    .login-feature p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        opacity: 0.8;
+    }
+
+
+/* RIGHT SIDE */
+
+.jobvero-login-right {
+    width: 55%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-form-box {
+    width: 100%;
+    max-width: 380px;
+}
+
+    .login-form-box h2 {
+        margin: 0;
+        font-size: 32px;
+        color: #172554;
+        font-weight: 700;
+    }
+
+.login-subtitle {
+    color: #777;
+    margin: 8px 0 30px;
+}
+
+
+/* INPUTS */
+
+.login-input-group {
+    margin-bottom: 20px;
+}
+
+    .login-input-group label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+.login-input {
+    width: 100%;
+    height: 48px;
+    padding: 10px 14px;
+    border: 1px solid #d7dce5;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.3s;
+}
+
+    .login-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+    }
+
+
+/* OPTIONS */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 25px;
+    font-size: 13px;
+}
+
+    .login-options label {
+        color: #666;
+    }
+
+    .login-options input {
+        margin-right: 5px;
+    }
+
+    .login-options a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+        .login-options a:hover {
+            text-decoration: underline;
+        }
+
+
+/* LOGIN BUTTON */
+
+.login-button-area {
+    margin-top: 10px;
+}
+
+.jobvero-login-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .jobvero-login-btn:hover {
+        background: #172554;
+    }
+
+
+/* MESSAGE */
+
+.login-message {
+    text-align: center;
+    color: #dc2626;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+
+/* REGISTER */
+
+.login-register {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+    .login-register p {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .login-register a {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .login-register a:hover {
+            text-decoration: underline;
+        }
+
+
+
+
+.post-job-page {
+    background: #f3f6fb;
+    padding: 40px 15px;
+    margin-top: 50px;
+    min-height: 80vh;
+    font-family: Arial, sans-serif;
+}
+
+.job-container {
+    max-width: 850px;
+    margin: auto;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(30, 55, 90, 0.12);
+}
+
+.job-header {
+    background: linear-gradient(135deg, #123c69, #007b83);
+    color: white;
+    padding: 32px;
+    text-align: center;
+}
+
+    .job-header .job-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .job-header h2 {
+        margin: 0 0 10px;
+        font-size: 29px;
+        font-weight: bold;
+        color: white;
+    }
+
+    .job-header p {
+        margin: 0;
+        font-size: 14px;
+        color: #e4f4ff;
+    }
+
+.job-form {
+    padding: 30px 40px 35px;
+}
+
+.section-title {
+    color: #123c69;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5ebf2;
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 25px;
+}
+
+.job-field {
+    display: flex;
+    flex-direction: column;
+}
+
+    .job-field label {
+        font-size: 13px;
+        font-weight: bold;
+        color: #34445a;
+        margin-bottom: 9px;
+    }
+
+.job-input {
+    width: 100%;
+    height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #d8e0eb;
+    border-radius: 8px;
+    background: #f9fbfe;
+    color: #24364b;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.25s;
+}
+
+    .job-input:focus {
+        border-color: #078b96;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(7, 139, 150, 0.12);
+    }
+
+    .job-input::placeholder {
+        color: #9aa7b8;
+    }
+
+.job-note {
+    font-size: 11px;
+    color: #7b8798;
+    margin-top: 6px;
+}
+
+
+
+.job-submit {
+    background: linear-gradient(135deg, #087f8c, #06a77d);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(8, 127, 140, 0.2);
+    transition: 0.3s;
+}
+
+    .job-submit:hover {
+        background: linear-gradient(135deg, #066a76, #07885f);
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(8, 127, 140, 0.28);
+    }
+
+.required-star {
+    color: #e05252;
+}
+
+.job-navbar {
+    background-color: #222;
+    border: none;
+    border-radius: 0;
+    min-height: 72px;
+    margin-bottom: 0;
+    box-shadow: none;
+}
+
+.job-navbar .container {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.job-brand {
+    color: #bcbcbc !important;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    height: 72px;
+    line-height: 42px;
+    padding-left: 0;
+    padding-right: 25px;
+}
+
+    .job-brand:hover {
+        color: #ffffff !important;
+    }
+
+.job-nav-links > li > a,
+.job-nav-right > li > a {
+    color: #bcbcbc !important;
+    font-size: 16px;
+    padding: 26px 18px;
+    transition: color 0.2s ease;
+}
+
+    .job-nav-links > li > a:hover,
+    .job-nav-right > li > a:hover,
+    .job-nav-links > li > a:focus,
+    .job-nav-right > li > a:focus {
+        color: #ffffff !important;
+        background-color: transparent !important;
+    }
+
+.job-nav-right .dropdown-menu {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+    .job-nav-right .dropdown-menu > li > a {
+        color: #333;
+        padding: 10px 20px;
+    }
+
+        .job-nav-right .dropdown-menu > li > a:hover {
+            color: #223b68;
+            background-color: #f2f5fa;
+        }
+
+/* MOBILE NAVBAR */
+@media (max-width: 767px) {
+    .job-navbar .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .job-brand {
+        padding-left: 15px;
+        font-size: 25px;
+    }
+
+    .job-navbar .navbar-toggle {
+        margin-top: 18px;
+        border-color: #666;
+    }
+
+        .job-navbar .navbar-toggle:hover,
+        .job-navbar .navbar-toggle:focus {
+            background-color: #333;
+        }
+
+    .job-navbar .navbar-collapse {
+        border-top: 1px solid #333;
+        background-color: #222;
+    }
+
+    .job-nav-links > li > a,
+    .job-nav-right > li > a {
+        padding: 14px 15px;
+    }
+
+    .job-nav-right {
+        float: none !important;
+    }
+}
+

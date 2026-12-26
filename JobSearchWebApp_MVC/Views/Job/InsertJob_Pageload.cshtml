@@ -1,0 +1,292 @@
+﻿@model JobSearchWebApp_MVC.Models.JobSearch
+
+@{
+    ViewBag.Title = "Post a Job";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .post-job-page {
+        background: #f3f6fb;
+        padding: 40px 15px;
+        margin-top: 50px;
+        min-height: 80vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .job-container {
+        max-width: 850px;
+        margin: auto;
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(30, 55, 90, 0.12);
+    }
+
+    .job-header {
+        background: linear-gradient(135deg, #123c69, #007b83);
+        color: white;
+        padding: 32px;
+        text-align: center;
+    }
+
+        .job-header .job-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .job-header h2 {
+            margin: 0 0 10px;
+            font-size: 29px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .job-header p {
+            margin: 0;
+            font-size: 14px;
+            color: #e4f4ff;
+        }
+
+    .job-form {
+        padding: 30px 40px 35px;
+    }
+
+    .section-title {
+        color: #123c69;
+        font-size: 18px;
+        font-weight: bold;
+        margin: 0 0 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e5ebf2;
+    }
+
+    .job-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 25px;
+    }
+
+    .job-field {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .job-field label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #34445a;
+            margin-bottom: 9px;
+        }
+
+    .job-input {
+        width: 100%;
+        height: 44px;
+        padding: 10px 13px;
+        border: 1px solid #d8e0eb;
+        border-radius: 8px;
+        background: #f9fbfe;
+        color: #24364b;
+        font-size: 14px;
+        box-sizing: border-box;
+        outline: none;
+        transition: 0.25s;
+    }
+
+        .job-input:focus {
+            border-color: #078b96;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(7, 139, 150, 0.12);
+        }
+
+        .job-input::placeholder {
+            color: #9aa7b8;
+        }
+
+    .job-note {
+        font-size: 11px;
+        color: #7b8798;
+        margin-top: 6px;
+    }
+
+    .job-foot {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #e8edf4;
+        /*display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;*/
+    }
+
+        .job-foot p {
+            font-size: 12px;
+            color: #7b8798;
+            margin: 0;
+        }
+
+    .job-submit {
+        background: linear-gradient(135deg, #087f8c, #06a77d);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 28px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 5px 12px rgba(8, 127, 140, 0.2);
+        transition: 0.3s;
+    }
+
+        .job-submit:hover {
+            background: linear-gradient(135deg, #066a76, #07885f);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(8, 127, 140, 0.28);
+        }
+
+    /*.required-star {
+        color: #e05252;
+    }*/
+</style>
+
+<div class="post-job-page">
+
+    <div class="job-container">
+
+        <div class="job-header">
+            <div class="job-icon">&#128188;</div>
+            <h2>Post a New Job</h2>
+            <p>Find the right talent for your team. Share your job opportunity with us.</p>
+        </div>
+
+        <div class="job-form">
+
+            <h3 class="section-title">&#128203; Job Information</h3>
+
+            @using (Html.BeginForm("InsertJob_Click", "Job", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+        <div class="job-grid">
+
+            <!--<div class="job-field">
+        <label>Company ID-->
+            @*<span class="required-star">*</span>*@
+            <!--</label>
+        @Html.TextBoxFor(m => m.Company_id,
+            new
+            {
+                @class = "job-input",
+                //required = "required",
+                type = "number",
+                placeholder = "Enter company ID"
+            })
+    </div>-->
+
+            <div class="job-field">
+                <label>Company ID</label>
+
+                @Html.TextBoxFor(m => m.Company_id,
+                    new
+                    {
+                        @class = "job-input",
+                        type = "number",
+                        placeholder = "Enter company ID",
+                        @Value = ViewBag.Company_id,
+                        @readonly = "readonly"
+                    })
+            </div>
+
+            <div class="job-field">
+                <label>Job Title <span class="required-star">*</span></label>
+                @Html.TextBoxFor(m => m.Job_Tittle,
+                    new
+                         {
+                        @class = "job-input",
+                        required = "required",
+                        placeholder = "e.g. Software Developer"
+                    })
+            </div>
+
+            <div class="job-field">
+                <label>Required Skills <span class="required-star">*</span></label>
+                @Html.TextBoxFor(m => m.Job_Skills,
+                    new
+                         {
+                        @class = "job-input",
+                        required = "required",
+                        placeholder = "C#, SQL, ASP.NET"
+                    })
+            </div>
+
+            <div class="job-field">
+                <label>Experience <span class="required-star">*</span></label>
+                @Html.TextBoxFor(m => m.Job_Experience,
+                    new
+                         {
+                        @class = "job-input",
+                        required = "required",
+                        placeholder = "e.g. 0-2 years"
+                    })
+            </div>
+
+            <div class="job-field">
+                <label>Job Location <span class="required-star">*</span></label>
+                @Html.TextBoxFor(m => m.Job_Location,
+                    new
+                         {
+                        @class = "job-input",
+                        required = "required",
+                        placeholder = "e.g. Kochi, Kerala"
+                    })
+            </div>
+
+            <div class="job-field">
+                <label>Qualification <span class="required-star">*</span></label>
+                @Html.TextBoxFor(m => m.Job_Qual,
+                    new
+                         {
+                        @class = "job-input",
+                        required = "required",
+                        placeholder = "e.g. B.Tech, MCA"
+                    })
+            </div>
+
+            <div class="job-field">
+                <label>Application Start Date <span class="required-star">*</span></label>
+                @Html.TextBoxFor(m => m.Job_Startdate, "{0:yyyy-MM-dd}",
+                    new
+                         {
+                        @class = "job-input",
+                        type = "date",
+                        required = "required"
+                    })
+            </div>
+
+            <div class="job-field">
+                <label>Application End Date <span class="required-star">*</span></label>
+                @Html.TextBoxFor(m => m.Job_enddate, "{0:yyyy-MM-dd}",
+                    new
+                         {
+                        @class = "job-input",
+                        type = "date",
+                        required = "required"
+                    })
+            </div>
+
+        </div>
+
+                <div class="job-foot">
+
+                    <input type="submit"
+                           value="&#10003;  Publish Job"
+                           class="job-submit" />
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+

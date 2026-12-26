@@ -1,0 +1,273 @@
+﻿@model JobSearchWebApp_MVC.Models.CompanyInsert
+
+@{
+    ViewBag.Title = "Company Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="company-register-page">
+
+    <div class="company-register-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="company-register-left">
+
+            <div class="company-logo">
+                JOBVERO
+            </div>
+
+            <div class="company-left-content">
+
+                <h1>Grow Your Team</h1>
+
+                <p>
+                    Register your company and connect with
+                    talented professionals looking for their
+                    next career opportunity.
+                </p>
+
+                <div class="company-feature">
+                    <span class="glyphicon glyphicon-user"></span>
+                    <div>
+                        <h4>Find Talent</h4>
+                        <p>Connect with skilled job seekers.</p>
+                    </div>
+                </div>
+
+                <div class="company-feature">
+                    <span class="glyphicon glyphicon-briefcase"></span>
+                    <div>
+                        <h4>Post Jobs</h4>
+                        <p>Reach candidates for your vacancies.</p>
+                    </div>
+                </div>
+
+                <div class="company-feature">
+                    <span class="glyphicon glyphicon-ok"></span>
+                    <div>
+                        <h4>Build Your Team</h4>
+                        <p>Find the right people for your company.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="company-register-right">
+
+            <div class="company-form">
+
+                <h2>Register Your Company</h2>
+
+                <p class="company-subtitle">
+                    Create your company account
+                </p>
+
+                @using (Html.BeginForm("InsertCompany_Click", "Company", FormMethod.Post))
+                {
+
+                    <!-- COMPANY NAME -->
+
+                    <div class="form-group">
+
+                        <label>Company Name</label>
+
+                        @Html.TextBoxFor(
+                            m => m.CompanyName,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Enter company name"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.CompanyName,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label>Email Address</label>
+
+                        @Html.TextBoxFor(
+                            m => m.CompanyEmail,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Enter company email",
+                                type = "email"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.CompanyEmail,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label>Company Phone</label>
+
+                        @Html.TextBoxFor(
+                            m => m.CompanyPhone,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Enter phone number"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.CompanyPhone,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label>Company Address</label>
+
+                        @Html.TextAreaFor(
+                            m => m.CompanyAddress,
+                            new
+                            {
+                                @class = "form-control company-address",
+                                placeholder = "Enter company address",
+                                rows = "3"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.CompanyAddress,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <div class="form-section-title">
+                        Account Details
+                    </div>
+
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label>User Name</label>
+
+                        @Html.TextBoxFor(
+                            m => m.UserName,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Create username"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.UserName,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label>Password</label>
+
+                        @Html.PasswordFor(
+                            m => m.Password,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Create password"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.Password,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label>Confirm Password</label>
+
+                        @Html.PasswordFor(
+                            m => m.CPassword,
+                            new
+                            {
+                                @class = "form-control",
+                                placeholder = "Confirm password"
+                            })
+
+                        @Html.ValidationMessageFor(
+                            m => m.CPassword,
+                            "",
+                            new { @class = "text-danger" })
+
+                    </div>
+
+
+                    <!-- REGISTER BUTTON -->
+
+                    <div class="register-button-area">
+
+                        <input type="submit"
+                               value="Create Company Account"
+                               class="company-register-btn" />
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="company-message">
+
+                        @Html.DisplayFor(m => m.CompanyMsg)
+
+                    </div>
+
+
+                    <div class="already-account">
+
+                        Already have an account?
+
+                        <a href="@Url.Action("Login_Pageload", "Login")">
+                            Login
+                        </a>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

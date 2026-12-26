@@ -1,0 +1,140 @@
+﻿@model IEnumerable<JobSearchWebApp_MVC.Models.MyAppliedJobs>
+
+@{
+    ViewBag.Title = "My Applied Jobs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="page-title">My Applied Jobs</h2>
+
+<div class="jobs-container">
+    @if (Model != null && Model.Any())
+    {
+        <table class="jobs-table">
+            <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Job ID</th>
+                    <th>Company ID</th>
+                    <th>Applied Date</th>
+                    <th>Resume</th>
+                    @*<th>Status</th>*@
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var job in Model)
+                {
+                    <tr>
+                        <td>@job.JobAppnId</td>
+                        <td>@job.JobId</td>
+                        <td>@job.CompanyId</td>
+                        <td>@job.JobAppnDate.ToString("dd-MM-yyyy")</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(job.Resume))
+                            {
+                                <a href="@Url.Content(job.Resume)"
+                                   target="_blank"
+                                   class="resume-btn">
+                                    View Resume
+                                </a>
+                            }
+                            else
+                            {
+                                <span>Not available</span>
+                            }
+                        </td>
+                        @*<td>
+                            <span class="status">
+                                @job.JobAppnStatus
+                            </span>
+                        </td>*@
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-message">
+            <h3>No Applied Jobs Found</h3>
+            <p>You have not applied for any jobs yet.</p>
+
+            @Html.ActionLink(
+                "Browse Jobs",
+                "SearchJobs",
+                "Search",
+                null,
+                new { @class = "browse-btn" }
+            )
+        </div>
+    }
+</div>
+
+<style>
+    .page-title {
+        text-align: center;
+        margin: 25px 0;
+        color: #243b55;
+    }
+
+    .jobs-container {
+        margin: 20px auto;
+        max-width: 1100px;
+        overflow-x: auto;
+    }
+
+    .jobs-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    }
+
+        .jobs-table th {
+            background: #243b55;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .jobs-table td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .jobs-table tr:hover {
+            background: #f4f7fb;
+        }
+
+    .status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 15px;
+        background: #e8f0fe;
+        color: #244a85;
+    }
+
+    .resume-btn,
+    .browse-btn {
+        display: inline-block;
+        padding: 8px 12px;
+        background: #2878d0;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+        .resume-btn:hover,
+        .browse-btn:hover {
+            background: #185ba5;
+            color: white;
+        }
+
+    .empty-message {
+        text-align: center;
+        padding: 45px 20px;
+        background: #f5f7fa;
+        border-radius: 10px;
+    }
+</style>

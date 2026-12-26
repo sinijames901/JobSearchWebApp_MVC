@@ -1,0 +1,565 @@
+﻿@model JobSearchWebApp_MVC.Models.Applicationcls
+
+@{
+    ViewBag.Title = "Job Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .job-page {
+        background: #f1f5fb;
+        padding: 35px 15px;
+        margin-top: 25px;
+        min-height: 85vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .job-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .job-heading {
+        font-size: 32px;
+        font-weight: 700;
+        color: #172554;
+        margin-bottom: 10px;
+    }
+
+    .job-subtitle {
+        color: #64748b;
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+    .job-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+        align-items: start;
+    }
+
+    .job-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 25px rgba(30, 50, 80, 0.06);
+        margin-bottom: 22px;
+    }
+
+    .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .job-title {
+        font-size: 25px;
+        font-weight: 700;
+        color: #172554;
+        margin: 0 0 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .job-company {
+        color: #64748b;
+        font-size: 14px;
+        margin: 8px 0;
+    }
+
+    .job-status {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 8px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .job-section-title {
+        font-size: 19px;
+        color: #172554;
+        font-weight: 700;
+        margin: 25px 0 18px;
+    }
+
+    .job-description {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .job-details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .job-detail {
+        background: #f8fafc;
+        border: 1px solid #edf2f7;
+        border-radius: 11px;
+        padding: 18px;
+    }
+
+    .job-detail-label {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .job-detail-value {
+        display: block;
+        color: #172554;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .job-skills {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1e40af;
+        padding: 17px;
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .resume-field {
+        margin-top: 25px;
+    }
+
+    .resume-label {
+        display: block;
+        color: #172554;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .resume-upload {
+        width: 100%;
+        padding: 15px;
+        background: #f8fafc;
+        border: 2px dashed #93c5fd;
+        border-radius: 10px;
+        color: #475569;
+        font-size: 14px;
+        box-sizing: border-box;
+        cursor: pointer;
+    }
+
+        .resume-upload:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+
+    .resume-help {
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .job-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 22px;
+        margin-top: 30px;
+    }
+
+    .job-back-btn {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+        .job-back-btn:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+    .job-apply-btn {
+        display: inline-block;
+        background: #2563eb;
+        color: #fff;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 9px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .job-apply-btn:hover {
+            background: #1d4ed8;
+            color: #fff;
+        }
+
+    .job-sidebar {
+        position: sticky;
+        top: 20px;
+    }
+
+    .job-info-title {
+        color: #172554;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 22px;
+    }
+
+    .job-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        margin-bottom: 22px;
+    }
+
+    .job-info-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .job-info-label {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .job-info-value {
+        display: block;
+        color: #172554;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .job-empty {
+        background: #fff;
+        text-align: center;
+        padding: 45px 20px;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+    }
+
+        .job-empty h3 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .job-empty p {
+            color: #64748b;
+        }
+
+    /* Already Applied Message */
+    .applied-message {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 15px;
+        border: 1px solid #bbf7d0;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 15px;
+        margin-top: 25px;
+    }
+
+    /* Applied Icon */
+    .applied-icon {
+        margin-right: 8px;
+        font-size: 18px;
+    }
+</style>
+
+<div class="job-page">
+    <div class="job-container">
+
+        <h2 class="job-heading">Job Details</h2>
+
+        <p class="job-subtitle">
+            Review the complete job information and requirements before applying.
+        </p>
+
+        @if (Model != null &&
+             Model.selectjobdetails != null &&
+             Model.selectjobdetails.Count > 0)
+        {
+            foreach (var item in Model.selectjobdetails)
+            {
+                <div class="job-layout">
+
+                    <!-- LEFT SIDE -->
+                    <div class="job-main">
+
+                        <div class="job-card">
+
+                            <div class="job-header">
+                                <div>
+                                    <h3 class="job-title">
+                                        @item.Job_Tittle
+                                    </h3>
+
+                                    <p class="job-company">
+                                        🏢 Company ID: @item.Company_idFK
+                                    </p>
+
+                                    <p class="job-company">
+                                        📍 @item.Job_Location
+                                    </p>
+                                </div>
+
+                                <span class="job-status">
+                                    ● @item.Job_Status
+                                </span>
+                            </div>
+
+                            <h4 class="job-section-title">
+                                📄 Job Details
+                            </h4>
+
+                            <p class="job-description">
+                                Review the qualifications, experience,
+                                location, and other requirements for this
+                                position before submitting your application.
+                            </p>
+
+                            <div class="job-details-grid">
+
+                                <div class="job-detail">
+                                    <span class="job-detail-label">
+                                        🎓 Qualification
+                                    </span>
+                                    <span class="job-detail-value">
+                                        @item.Job_Qual
+                                    </span>
+                                </div>
+
+                                <div class="job-detail">
+                                    <span class="job-detail-label">
+                                        💼 Experience
+                                    </span>
+                                    <span class="job-detail-value">
+                                        @item.Job_Experience
+                                    </span>
+                                </div>
+
+                                <div class="job-detail">
+                                    <span class="job-detail-label">
+                                        📍 Location
+                                    </span>
+                                    <span class="job-detail-value">
+                                        @item.Job_Location
+                                    </span>
+                                </div>
+
+                                <div class="job-detail">
+                                    <span class="job-detail-label">
+                                        📅 Start Date
+                                    </span>
+                                    <span class="job-detail-value">
+                                        @item.Job_startdate.ToString("dd MMM yyyy")
+                                    </span>
+                                </div>
+
+                                <div class="job-detail"
+                                     style="grid-column: 1 / -1;">
+                                    <span class="job-detail-label">
+                                        🗓 Application Deadline
+                                    </span>
+                                    <span class="job-detail-value">
+                                        @item.Job_enddate.ToString("dd MMM yyyy")
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <h4 class="job-section-title">
+                                Required Skills
+                            </h4>
+
+                            <div class="job-skills">
+                                @item.Job_Skills
+                            </div>
+
+                            
+
+                            @if (ViewBag.isapplied != null && (int)ViewBag.isapplied == 1)
+                            {
+                                <div class="applied-message">
+                                    <span class="applied-icon">✓</span>
+                                    Already Applied for this Job
+                                </div>
+                            }
+                            else
+                            {
+                                using (Html.BeginForm(
+                                    "Application_click",
+                                    "Application",
+                                    FormMethod.Post,
+                                    new { enctype = "multipart/form-data" }))
+                                {
+                                    @*@Html.Hidden("jid", Session["jid"])
+                                    @Html.Hidden("cid", item.Company_idFK)*@
+
+                                    <div class="resume-field">
+                                        <label for="ResumeFile" class="resume-label">
+                                            Upload Resume (PDF or DOC)
+                                        </label>
+
+                                        <input type="file"
+                                               id="ResumeFile"
+                                               name="file"
+                                               class="resume-upload"
+                                               accept=".pdf,.doc,.docx"
+                                               required />
+
+                                        <p class="resume-help">
+                                            Accepted formats: PDF, DOC, DOCX.
+                                            Maximum size: 5 MB.
+                                        </p>
+                                    </div>
+
+                                    <div class="job-foot">
+                                        <a href="@Url.Action("jobview_pageload", "Search")"
+                                           class="job-back-btn">
+                                            &larr; Back to Jobs
+                                        </a>
+
+                                        <button type="submit" class="job-apply-btn">
+                                            Submit Application &rarr;
+                                        </button>
+                                    </div>
+                                }
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT SIDEBAR -->
+                    <div class="job-sidebar">
+
+                        <div class="job-card">
+
+                            <h3 class="job-info-title">
+                                Quick Information
+                            </h3>
+
+                            <div class="job-info-item">
+                                <div class="job-info-icon">🏢</div>
+                                <div>
+                                    <span class="job-info-label">
+                                        Company ID
+                                    </span>
+                                    <span class="job-info-value">
+                                        @item.Company_idFK
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="job-info-item">
+                                <div class="job-info-icon">💼</div>
+                                <div>
+                                    <span class="job-info-label">
+                                        Experience
+                                    </span>
+                                    <span class="job-info-value">
+                                        @item.Job_Experience
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="job-info-item">
+                                <div class="job-info-icon">📍</div>
+                                <div>
+                                    <span class="job-info-label">
+                                        Location
+                                    </span>
+                                    <span class="job-info-value">
+                                        @item.Job_Location
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="job-info-item">
+                                <div class="job-info-icon">🎓</div>
+                                <div>
+                                    <span class="job-info-label">
+                                        Qualification
+                                    </span>
+                                    <span class="job-info-value">
+                                        @item.Job_Qual
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="job-info-item">
+                                <div class="job-info-icon">📅</div>
+                                <div>
+                                    <span class="job-info-label">
+                                        Start Date
+                                    </span>
+                                    <span class="job-info-value">
+                                        @item.Job_startdate.ToString("dd MMM yyyy")
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="job-info-item"
+                                 style="margin-bottom: 0;">
+                                <div class="job-info-icon">🗓</div>
+                                <div>
+                                    <span class="job-info-label">
+                                        Application Deadline
+                                    </span>
+                                    <span class="job-info-value">
+                                        @item.Job_enddate.ToString("dd MMM yyyy")
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="job-empty">
+                <h3>No Job Details Found</h3>
+                <p>Job information is not available at the moment.</p>
+            </div>
+        }
+
+    </div>
+</div>
